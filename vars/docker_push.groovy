@@ -1,5 +1,8 @@
 def call(Map config){
-   echo 'Pulling and deploying the tagged images on this Jenkins agent...'
+      echo 'Pulling and deploying the tagged images on this Jenkins agent...'
+      def envFile = config.envFile
+      def imageTag = config.imageTag ?: 'latest'
+   
       withCredentials([usernamePassword(
           credentialsId: config.dockerHubCred,
           usernameVariable: 'DOCKER_USER',
@@ -12,8 +15,8 @@ def call(Map config){
         '''
 
         sh """
-            IMAGE_TAG='${config.imageTag}' docker compose \
-                --env-file '${config.envFile}' push
+            IMAGE_TAG='${imageTag}' docker compose \
+                --env-file '${envFile}' push
         """
 
         sh 'docker logout'
