@@ -1,4 +1,4 @@
-def call(String url, String branch){
+def call(Map config){
     echo("Cloning the repo...")
-    git url: "${url}", branch: "${branch}"
+    git url: config.url, branch: config.branch
 }
