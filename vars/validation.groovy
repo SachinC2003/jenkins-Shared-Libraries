@@ -1,3 +1,6 @@
-def call(String envFile) {
-    sh 'docker compose --env-file '${envFile}' config --quiet'
+def call(Map config) {
+    def envFile = config.envFile
+    sh """
+        docker compose --env-file '${envFile}' config --quiet
+    """
 }
