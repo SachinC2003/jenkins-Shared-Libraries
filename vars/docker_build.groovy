@@ -1,12 +1,7 @@
-def call(String dockerHubCred, String envFile){
-  echo 'Building Docker images...'
-      withCredentials([usernamePassword(
-          credentialsId: "${dockerHubCred}",
-          usernameVariable: 'DOCKER_USER',
-          passwordVariable: 'DOCKER_TOKEN'
-      )]) {
-          sh '''
-              docker compose --env-file '${envFile}' build
-          '''
-      }
+def call(Map config){
+  def envFile = config.envFile
+  def imageTag = config.imageTag?: 'latest'
+  
+  echo 'Building Docker images with tag ${imageTag}...'
+  sh "docker compose --env-file '${envFile}' build"
 }
